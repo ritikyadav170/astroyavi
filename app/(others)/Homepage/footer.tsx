@@ -143,10 +143,18 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <h3 className="font-bold text-xs uppercase tracking-wider text-[#2d1a0e]">PAGES</h3>
             <ul className="space-y-3 text-xs font-medium text-[#3c2415]">
-              {['Home page', 'Wallet', 'My Bookings', 'Support', 'Terms of Services'].map((item, i) => (
+              {[
+                { label: 'Home page', href: '/' },
+                { label: 'About Us', href: '/about-us' },
+                { label: 'Wallet', href: '/wallet' },
+                { label: 'My Bookings', href: '/my-bookings' },
+                { label: 'Support', href: '/support' },
+                { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+                { label: 'Privacy Policy', href: '/privacy-policy' },
+              ].map((item, i) => (
                 <li key={i}>
-                  <Link href={`/${item.toLowerCase().replace(/ /g, '-')}`} className="hover:text-[#c85a17] transition-colors duration-200 relative group inline-block">
-                    {item}
+                  <Link href={item.href} className="hover:text-[#c85a17] transition-colors duration-200 relative group inline-block">
+                    {item.label}
                     <span className="absolute left-0 bottom-[-2px] w-0 h-[1px] bg-[#c85a17] group-hover:w-full transition-all duration-300"></span>
                   </Link>
                 </li>
@@ -157,10 +165,17 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <h3 className="font-bold text-xs uppercase tracking-wider text-[#2d1a0e]">SERVICES</h3>
             <ul className="space-y-3 text-xs font-medium text-[#3c2415]">
-              {['Daily Horoscope', 'Panchang', 'Puja Booking', 'Match Making', 'Kundli', 'Remedies'].map((item, i) => (
+              {[
+                { label: 'Daily Horoscope', href: '/horoscope' },
+                { label: 'Panchang', href: '/panchang' },
+                { label: 'Puja Booking', href: '/puja-booking' },
+                { label: 'Match Making', href: '/match-making' },
+                { label: 'Kundli', href: '/kundli' },
+                { label: 'Remedies', href: '/puja-booking' },
+              ].map((item, i) => (
                 <li key={i}>
-                  <Link href={`/${item.toLowerCase().replace(/ /g, '-')}`} className="hover:text-[#c85a17] transition-colors duration-200 relative group inline-block">
-                    {item}
+                  <Link href={item.href} className="hover:text-[#c85a17] transition-colors duration-200 relative group inline-block">
+                    {item.label}
                     <span className="absolute left-0 bottom-[-2px] w-0 h-[1px] bg-[#c85a17] group-hover:w-full transition-all duration-300"></span>
                   </Link>
                 </li>
@@ -188,8 +203,20 @@ export function Footer() {
             <div className="space-y-3">
               <h3 className="font-bold text-xs uppercase tracking-wider text-[#2d1a0e]">SOCIAL MEDIA</h3>
               <div className="flex items-center gap-3">
-                {[Facebook, Twitter, Linkedin, Instagram].map((Icon, i) => (
-                  <a key={i} href="#" className="w-10 h-10 rounded-full bg-white text-[#2d1a0e] flex items-center justify-center shadow-sm hover:shadow-md hover:bg-[#2d1a0e] hover:text-white hover:-translate-y-1 transition-all duration-300">
+                {[
+                  { Icon: Facebook, href: "https://www.facebook.com/people/AstroYavi/61594979176982/", label: "Facebook" },
+                  { Icon: Twitter, href: "#", label: "Twitter" },
+                  { Icon: Linkedin, href: "#", label: "LinkedIn" },
+                  { Icon: Instagram, href: "#", label: "Instagram" },
+                ].map(({ Icon, href, label }, i) => (
+                  <a
+                    key={i}
+                    href={href}
+                    aria-label={label}
+                    target={href !== "#" ? "_blank" : undefined}
+                    rel={href !== "#" ? "noopener noreferrer" : undefined}
+                    className="w-10 h-10 rounded-full bg-white text-[#2d1a0e] flex items-center justify-center shadow-sm hover:shadow-md hover:bg-[#2d1a0e] hover:text-white hover:-translate-y-1 transition-all duration-300"
+                  >
                     <Icon className="w-4 h-4" />
                   </a>
                 ))}
@@ -199,7 +226,12 @@ export function Footer() {
         </div>
 
         <div className="border-t border-[#e8be66] pt-5 text-center text-xs font-medium text-[#4a3020]">
-          <p>© Copyrights 2026 Astroyavi. All Rights Reserved Privacy</p>
+          <p>
+            © Copyrights 2026 Astroyavi. All Rights Reserved.{" "}
+            <Link href="/privacy-policy" className="hover:text-[#c85a17] underline transition-colors">
+              Privacy Policy
+            </Link>
+          </p>
         </div>
       </div>
     </footer>
